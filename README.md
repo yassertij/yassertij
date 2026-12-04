@@ -1,16 +1,33 @@
-## Hi there 👋
+<div align="center">
 
-<!--
-**yassertij/yassertij** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+  <img src="./assets/hero-light.svg" width="100%" alt="yassertij — OP-YT // FIELD SYNTH · CH-01">
+</picture>
 
-Here are some ideas to get you started:
+<a href="https://github.com/yassertij"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-github-dark.svg"><img src="./assets/btn-github-light.svg" height="30" alt="GitHub"></picture></a>
+<a href="https://github.com/yassertij/AstroTerra"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-astroterra-dark.svg"><img src="./assets/btn-astroterra-light.svg" height="30" alt="AstroTerra"></picture></a>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+</div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-work-dark.svg">
+  <img src="./assets/sec-work-light.svg" width="100%" alt="PATCH 01 — Flagship modules">
+</picture>
+
+<p align="center">
+<a href="https://github.com/yassertij/AstroTerra"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-astroterra-dark.svg"><img src="./assets/card-astroterra-light.svg" width="49%" alt="AstroTerra"></picture></a>
+<a href="https://github.com/yassertij/yassertij"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-profile-dark.svg"><img src="./assets/card-profile-light.svg" width="49%" alt="yassertij profile"></picture></a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-activity-dark.svg">
+  <img src="./assets/sec-activity-light.svg" width="100%" alt="PATCH 02 — Signal activity">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yassertij/yassertij/output/github-contribution-grid-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/yassertij/yassertij/output/github-contribution-grid-snake.svg" width="100%" alt="Contribution snake">
+</picture>
