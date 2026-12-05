@@ -6,6 +6,7 @@
 </picture>
 
 <a href="https://github.com/yassertij"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-github-dark.svg"><img src="./assets/btn-github-light.svg" height="30" alt="GitHub"></picture></a>
+<a href="https://github.com/yassertij/ai-DOC-Lesson-review"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-docuai-dark.svg"><img src="./assets/btn-docuai-light.svg" height="30" alt="DOCUAI"></picture></a>
 <a href="https://github.com/yassertij/AstroTerra"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-astroterra-dark.svg"><img src="./assets/btn-astroterra-light.svg" height="30" alt="AstroTerra"></picture></a>
 
 </div>
@@ -18,8 +19,8 @@
 </picture>
 
 <p align="center">
+<a href="https://github.com/yassertij/ai-DOC-Lesson-review"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-docuai-dark.svg"><img src="./assets/card-docuai-light.svg" width="49%" alt="DOCUAI"></picture></a>
 <a href="https://github.com/yassertij/AstroTerra"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-astroterra-dark.svg"><img src="./assets/card-astroterra-light.svg" width="49%" alt="AstroTerra"></picture></a>
-<a href="https://github.com/yassertij/yassertij"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-profile-dark.svg"><img src="./assets/card-profile-light.svg" width="49%" alt="yassertij profile"></picture></a>
 </p>
 
 <picture>
