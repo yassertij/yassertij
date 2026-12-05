@@ -4,24 +4,25 @@ import math
 import os
 import xml.etree.ElementTree as ET
 
-# ---------- REAL DATA (from api.github.com/users/yassertij, 2026-12-04) ----------
+# ---------- REAL DATA (from api.github.com/users/yassertij, 2026-12-05) ----------
 USER = "yassertij"
 NAME = "TIJANI Yasser"
 INITIALS = "YT"
-KPIS = [("REPOS", 2), ("STARS", 1), ("LIVE", 0), ("STACK", 1)]  # STACK = distinct primary languages (Python)
+KPIS = [("REPOS", 3), ("STARS", 3), ("LIVE", 0), ("STACK", 1)]  # STACK = distinct primary languages (Python)
 CARDS = [
-    dict(slug="astroterra", title="AstroTerra", color="accent",
+    dict(slug="docuai", title="DOCUAI", color="accent",
+         desc=["Turns course documents into verifiable", "knowledge: RAG chat with citations,", "exercises, FSRS flashcards, planner."],
+         stack="FASTAPI · NEXT.JS · PGVECTOR", stat="★ 1"),
+    dict(slug="astroterra", title="AstroTerra", color="secondary",
          desc=["Compares Mars, Moon and Earth terrain", "using NASA elevation data for", "topographic analog assessment."],
          stack="PYTHON · NASA DEM · GEO", stat="★ 1"),
-    dict(slug="profile", title="yassertij", color="secondary",
-         desc=["This profile: a Tactile Industrial", "Synth README, generated as pure", "SVG hardware from real data."],
-         stack="PYTHON · SVG · MARKDOWN", stat="PROFILE"),
 ]
 BUTTONS = [
     dict(slug="github", ch="CH.1", text="GITHUB / YASSERTIJ", col="accent", primary=True),
-    dict(slug="astroterra", ch="CH.2", text="ASTROTERRA", col="secondary", primary=False),
+    dict(slug="docuai", ch="CH.2", text="DOCUAI", col="accent", primary=False),
+    dict(slug="astroterra", ch="CH.3", text="ASTROTERRA", col="secondary", primary=False),
 ]
-KNOBS = [("DATA", "accent", 200), ("WEB", "secondary", 150), ("C/ALGO", "tertiary", 110), ("GEO", "highlight", 60)]
+KNOBS = [("DATA", "accent", 200), ("WEB", "secondary", 150), ("C/ALGO", "tertiary", 110), ("AI/RAG", "highlight", 170)]
 
 PAL = {
     "light": dict(bg="#EFECE6", surface="#FAF8F4", ink="#141517", sub="#44474D", muted="#6E727A",
@@ -143,7 +144,7 @@ def build_hero(mode, p):
              f'<text x="30" y="119" class="s" font-size="12.5" fill="{p["sub"]}">Data analysis · Web development · Python &amp; C</text>')
     # OLED strip
     b.append(f'<rect x="30" y="132" width="476" height="44" rx="5" fill="{p["oled"]}" stroke="{p["border"]}"/>'
-             f'<text x="42" y="150" class="m" font-size="9.5" fill="{OLED["green"]}">&gt; SYS.OK  PY::ACTIVE  C::COMPILING</text>'
+             f'<text x="42" y="150" class="m" font-size="9.5" fill="{OLED["green"]}">&gt; SYS.OK  PY::ACTIVE  RAG::ONLINE</text>'
              f'<text x="42" y="166" class="m" font-size="9.5" fill="{OLED["blue"]}">&gt; TRACK: DATA_ANALYST | WEB_DEV</text>')
     for i, hgt in enumerate([10, 18, 26, 14, 22, 30, 12, 20, 8, 16, 24]):
         col = OLED["green"] if hgt < 20 else (OLED["yellow"] if hgt < 28 else OLED["orange"])
