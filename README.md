@@ -22,7 +22,6 @@
 <a href="https://github.com/yassertij/yassertij"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-profile-dark.svg"><img src="./assets/card-profile-light.svg" width="49%" alt="yassertij profile"></picture></a>
 </p>
 
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-activity-dark.svg">
   <img src="./assets/sec-activity-light.svg" width="100%" alt="PATCH 02 — Signal activity">
