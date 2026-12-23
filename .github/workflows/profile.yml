@@ -15,14 +15,15 @@ concurrency: profile
 jobs:
   profile:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    # Plain commands only: this repo does not allow actions from elsewhere, such as actions/checkout.
     steps:
-      - uses: actions/checkout@v4
+      - run: git clone --depth 1 "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" .
       - run: python3 scripts/generator.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Save what changed
         run: |
-          git add -A
+          git add README.md assets
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

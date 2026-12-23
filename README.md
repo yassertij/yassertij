@@ -9,7 +9,7 @@
 <!-- buttons:start -->
 <a href="https://github.com/yassertij/ai-DOC-Lesson-review"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-docuai-dark.svg"><img src="./assets/btn-docuai-light.svg" height="30" alt="DOCUAI"></picture></a>
 <a href="https://github.com/yassertij/AstroTerra"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-astroterra-dark.svg"><img src="./assets/btn-astroterra-light.svg" height="30" alt="AstroTerra"></picture></a>
-<a href="https://github.com/yassertij/human-x-3d"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-humanx-dark.svg"><img src="./assets/btn-humanx-light.svg" height="30" alt="HUMAN-X 3D"></picture></a>
+<a href="https://github.com/yassertij/human-x-3d"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-humanx-dark.svg"><img src="./assets/btn-humanx-light.svg" height="30" alt="HUMAN-X"></picture></a>
 <!-- buttons:end -->
 
 </div>
@@ -25,7 +25,7 @@
 <!-- cards:start -->
 <a href="https://github.com/yassertij/ai-DOC-Lesson-review"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-docuai-dark.svg"><img src="./assets/card-docuai-light.svg" width="49%" alt="DOCUAI"></picture></a>
 <a href="https://github.com/yassertij/AstroTerra"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-astroterra-dark.svg"><img src="./assets/card-astroterra-light.svg" width="49%" alt="AstroTerra"></picture></a>
-<a href="https://github.com/yassertij/human-x-3d"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-humanx-dark.svg"><img src="./assets/card-humanx-light.svg" width="49%" alt="HUMAN-X 3D"></picture></a>
+<a href="https://github.com/yassertij/human-x-3d"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-humanx-dark.svg"><img src="./assets/card-humanx-light.svg" width="49%" alt="HUMAN-X"></picture></a>
 <!-- cards:end -->
 </p>
 
