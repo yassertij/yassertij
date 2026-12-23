@@ -4,23 +4,27 @@ import math
 import os
 import xml.etree.ElementTree as ET
 
-# ---------- REAL DATA (from api.github.com/users/yassertij, 2026-12-05) ----------
+# ---------- REAL DATA (from api.github.com/users/yassertij, 2026-12-23) ----------
 USER = "yassertij"
 NAME = "TIJANI Yasser"
 INITIALS = "YT"
-KPIS = [("REPOS", 3), ("STARS", 3), ("LIVE", 0), ("STACK", 1)]  # STACK = distinct primary languages (Python)
+KPIS = [("REPOS", 6), ("STARS", 11), ("LIVE", 0), ("STACK", 4)]  # STACK = distinct primary languages (Python, TypeScript, HTML, C)
 CARDS = [
     dict(slug="docuai", title="DOCUAI", color="accent",
          desc=["Turns course documents into verifiable", "knowledge: RAG chat with citations,", "exercises, FSRS flashcards, planner."],
-         stack="FASTAPI · NEXT.JS · PGVECTOR", stat="★ 1"),
+         stack="FASTAPI · NEXT.JS · PGVECTOR", stat="★ 2"),
     dict(slug="astroterra", title="AstroTerra", color="secondary",
          desc=["Compares Mars, Moon and Earth terrain", "using NASA elevation data for", "topographic analog assessment."],
-         stack="PYTHON · NASA DEM · GEO", stat="★ 1"),
+         stack="PYTHON · NASA DEM · GEO", stat="★ 3"),
+    dict(slug="humanx", title="HUMAN-X 3D", color="tertiary",
+         desc=["Interactive 3D anatomy: 2,483 parts,", "muscles that move, a beating heart,", "a microscope and a quiz."],
+         stack="NEXT.JS · THREE.JS · TYPESCRIPT", stat="NEW"),
 ]
 BUTTONS = [
     dict(slug="github", ch="CH.1", text="GITHUB / YASSERTIJ", col="accent", primary=True),
     dict(slug="docuai", ch="CH.2", text="DOCUAI", col="accent", primary=False),
     dict(slug="astroterra", ch="CH.3", text="ASTROTERRA", col="secondary", primary=False),
+    dict(slug="humanx", ch="CH.4", text="HUMAN-X 3D", col="tertiary", primary=False),
 ]
 KNOBS = [("DATA", "accent", 200), ("WEB", "secondary", 150), ("C/ALGO", "tertiary", 110), ("AI/RAG", "highlight", 170)]
 
