@@ -1,31 +1,31 @@
 #!/usr/bin/env python3
 """Tactile Industrial Synth SVG suite for yassertij (GitSkins synth-hardware theme, rewritten with real data)."""
+import json
 import math
 import os
+import re
+import textwrap
+import urllib.request
 import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape
 
-# ---------- REAL DATA (from api.github.com/users/yassertij, 2026-12-23) ----------
 USER = "yassertij"
 NAME = "TIJANI Yasser"
 INITIALS = "YT"
-KPIS = [("REPOS", 6), ("STARS", 11), ("LIVE", 0), ("STACK", 4)]  # STACK = distinct primary languages (Python, TypeScript, HTML, C)
+# Hand-written cards, shown first. Any other public repo gets a card from its GitHub description, language and topics.
 CARDS = [
-    dict(slug="docuai", title="DOCUAI", color="accent",
+    dict(repo="ai-DOC-Lesson-review", slug="docuai", title="DOCUAI", color="accent",
          desc=["Turns course documents into verifiable", "knowledge: RAG chat with citations,", "exercises, FSRS flashcards, planner."],
-         stack="FASTAPI · NEXT.JS · PGVECTOR", stat="★ 2"),
-    dict(slug="astroterra", title="AstroTerra", color="secondary",
+         stack="FASTAPI · NEXT.JS · PGVECTOR"),
+    dict(repo="AstroTerra", slug="astroterra", title="AstroTerra", color="secondary",
          desc=["Compares Mars, Moon and Earth terrain", "using NASA elevation data for", "topographic analog assessment."],
-         stack="PYTHON · NASA DEM · GEO", stat="★ 3"),
-    dict(slug="humanx", title="HUMAN-X 3D", color="tertiary",
+         stack="PYTHON · NASA DEM · GEO"),
+    dict(repo="human-x-3d", slug="humanx", title="HUMAN-X 3D", color="tertiary",
          desc=["Interactive 3D anatomy: 2,483 parts,", "muscles that move, a beating heart,", "a microscope and a quiz."],
-         stack="NEXT.JS · THREE.JS · TYPESCRIPT", stat="NEW"),
+         stack="NEXT.JS · THREE.JS · TYPESCRIPT"),
 ]
-BUTTONS = [
-    dict(slug="github", ch="CH.1", text="GITHUB / YASSERTIJ", col="accent", primary=True),
-    dict(slug="docuai", ch="CH.2", text="DOCUAI", col="accent", primary=False),
-    dict(slug="astroterra", ch="CH.3", text="ASTROTERRA", col="secondary", primary=False),
-    dict(slug="humanx", ch="CH.4", text="HUMAN-X 3D", col="tertiary", primary=False),
-]
+# Repos that never get a card. A fork, an archive or a repo without a description gets none either.
+HIDDEN = {USER, "TIJANI_latifaa_project_c"}
 KNOBS = [("DATA", "accent", 200), ("WEB", "secondary", 150), ("C/ALGO", "tertiary", 110), ("AI/RAG", "highlight", 170)]
 
 PAL = {
@@ -129,7 +129,7 @@ ANIM_CSS = ("@media (prefers-reduced-motion: no-preference){@keyframes scroll{fr
             "@media (prefers-reduced-motion: reduce){.w1,.w2{animation:none}}")
 
 
-def build_hero(mode, p):
+def build_hero(p, kpis):
     b = [chassis(846, 300, p)]
     # status bar
     b.append(f'<circle cx="40" cy="23.5" r="3.5" fill="{p["tertiary"]}"/>'
@@ -154,9 +154,9 @@ def build_hero(mode, p):
         col = OLED["green"] if hgt < 20 else (OLED["yellow"] if hgt < 28 else OLED["orange"])
         b.append(f'<rect x="{414 + i * 8}" y="{170 - hgt}" width="5" height="{hgt}" fill="{col}"/>')
     # KPI cells
-    maxv = max(v for _, v in KPIS) or 1
+    maxv = max(v for _, v in kpis) or 1
     cols = ["accent", "highlight", "tertiary", "secondary"]
-    for (lab, val), x, c in zip(KPIS, [30, 151, 272, 393], cols):
+    for (lab, val), x, c in zip(kpis, [30, 151, 272, 393], cols):
         b.append(f'<rect x="{x}" y="188" width="113" height="86" rx="5" fill="{p["surface"]}" stroke="{p["border"]}"/>'
                  f'<text x="{x + 10}" y="204" class="m" font-size="8.5" font-weight="700" fill="{p["muted"]}" letter-spacing="1">{lab}</text>'
                  f'<text x="{x + 10}" y="246" class="m" font-size="30" font-weight="800" fill="{p["ink"]}">{val}</text>'
@@ -207,7 +207,7 @@ def build_card(c, p):
     col = c["color"]
     b = [chassis(417, 196, p, "surface", 8, 12, 4.2),
          f'<rect x="24" y="22" width="5" height="40" rx="1" fill="{p[col]}"/>',
-         f'<text x="38" y="36" class="m" font-size="8.5" fill="{p["muted"]}" letter-spacing="1.5">MODULE · {c["slug"].upper()}</text>',
+         f'<text x="38" y="36" class="m" font-size="8.5" fill="{p["muted"]}" letter-spacing="1.5">MODULE · {c["slug"].upper()[:24]}</text>',
          f'<text x="38" y="60" class="s" font-size="21" font-weight="800" fill="{p["ink"]}">{c["title"]}</text>']
     for i, line in enumerate(c["desc"]):
         b.append(f'<text x="24" y="{90 + i * 16}" class="s" font-size="12" fill="{p["sub"]}">{line}</text>')
@@ -218,24 +218,79 @@ def build_card(c, p):
     return svg(417, 196, "".join(b), title=c["title"])
 
 
-def main():
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
-    os.makedirs(out, exist_ok=True)
+def fetch_repos():
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": USER}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    # shortcut: the first 100 repos, follow the pages beyond that
+    url = f"https://api.github.com/users/{USER}/repos?per_page=100&sort=created"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
+        return json.load(r)
+
+
+def auto_card(repo, color):
+    lines = textwrap.wrap(repo["description"], 38)
+    if len(lines) > 3:
+        lines = [*lines[:2], lines[2][:37] + "…"]
+    tags = [t.upper().replace("-", " ") for t in [repo["language"], *repo["topics"]] if t and len(t) < 14]
+    title = re.sub(r"[-_]+", " ", repo["name"])
+    title = title if len(title) <= 20 else title[:19] + "…"
+    return dict(repo=repo["name"], slug=re.sub(r"[^a-z0-9]+", "-", repo["name"].lower()).strip("-"),
+                title=title, color=color, desc=[escape(x) for x in lines], stack=escape(" · ".join(list(dict.fromkeys(tags))[:3])))
+
+
+def cards_of(repos):
+    by_name = {r["name"]: r for r in repos}
+    known = {c["repo"] for c in CARDS} | HIDDEN
+    colors = ["highlight", "accent", "secondary", "tertiary"]
+    new = [r for r in repos if r["name"] not in known and r["description"] and not r["fork"] and not r["archived"]]
+    cards = [dict(c) for c in CARDS if c["repo"] in by_name] + [auto_card(r, colors[i % 4]) for i, r in enumerate(new)]
+    for c in cards:
+        c["stat"] = f"★ {by_name[c['repo']]['stargazers_count']}"
+    return cards
+
+
+def picture(kind, c, size):
+    return (f'<a href="https://github.com/{USER}/{c["repo"]}"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/{kind}-{c["slug"]}-dark.svg">'
+            f'<img src="./assets/{kind}-{c["slug"]}-light.svg" {size} alt="{c["title"]}"></picture></a>')
+
+
+def between(text, name, lines):
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    head, rest = text.split(start)
+    return head + start + "\n" + "\n".join(lines) + "\n" + end + rest.split(end)[1]
+
+
+def main(repos):
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    cards = cards_of(repos)
+    kpis = [("REPOS", len(repos)), ("STARS", sum(r["stargazers_count"] for r in repos)),
+            ("LIVE", sum(bool(r["homepage"]) for r in repos)), ("STACK", len({r["language"] for r in repos if r["language"]}))]
+    buttons = [dict(slug="github", ch="CH.1", text=f"GITHUB / {USER.upper()}", col="accent", primary=True)]
+    buttons += [dict(slug=c["slug"], ch=f"CH.{i}", text=c["title"].upper(), col=c["color"], primary=False) for i, c in enumerate(cards, 2)]
     files = {}
     for mode, p in PAL.items():
-        files[f"hero-{mode}.svg"] = build_hero(mode, p)
-        files[f"sec-work-{mode}.svg"] = build_section("PATCH 01", "FLAGSHIP MODULES", f"{len(CARDS)} UNITS", p)
+        files[f"hero-{mode}.svg"] = build_hero(p, kpis)
+        files[f"sec-work-{mode}.svg"] = build_section("PATCH 01", "FLAGSHIP MODULES", f"{len(cards)} UNITS", p)
         files[f"sec-activity-{mode}.svg"] = build_section("PATCH 02", "SIGNAL ACTIVITY", "CONTRIB · GRAPH", p)
-        for btn in BUTTONS:
+        for btn in buttons:
             files[f"btn-{btn['slug']}-{mode}.svg"] = build_button(btn, p)
-        for c in CARDS:
+        for c in cards:
             files[f"card-{c['slug']}-{mode}.svg"] = build_card(c, p)
+    for data in files.values():
+        ET.fromstring(data)  # strict XML validation, before anything is written
     for name, data in files.items():
-        ET.fromstring(data)  # strict XML validation
-        with open(os.path.join(out, name), "w", encoding="utf-8") as f:
+        with open(os.path.join(root, "assets", name), "w", encoding="utf-8", newline="\n") as f:
             f.write(data)
-    print(f"wrote {len(files)} svgs")
+    readme = os.path.join(root, "README.md")
+    with open(readme, encoding="utf-8") as f:
+        text = f.read()
+    text = between(text, "buttons", [picture("btn", c, 'height="30"') for c in cards])
+    text = between(text, "cards", [picture("card", c, 'width="49%"') for c in cards])
+    with open(readme, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    print(f"wrote {len(files)} svgs, {len(cards)} cards")
 
 
 if __name__ == "__main__":
-    main()
+    main(fetch_repos())
